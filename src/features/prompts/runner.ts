@@ -1,4 +1,4 @@
-// Runs chains and the prompt queue (SPEC §6D): each step goes into the
+// Runs chains and the prompt queue: each step goes into the
 // composer, is sent, and the next waits for the reply to finish (or for the
 // user, on steps set to "wait for me"). One run at a time; pause, stop and
 // retry from the composer bar.

@@ -1,4 +1,4 @@
-// In-page UI lives in closed Shadow DOM hosts (SPEC §9): the site's CSS can't
+// In-page UI lives in closed Shadow DOM hosts: the site's CSS can't
 // reach in, ours can't leak out, and page scripts can't read our nodes.
 import { render, type ComponentChild } from 'preact';
 import pageCss from './page.css?inline';

@@ -1,5 +1,5 @@
 // Prompt library, chains, prompt files, prompt history, handoff history and
-// drafts (SPEC §6D, §6E, §6I). Runs in the background behind `lib:call`.
+// drafts. Runs in the background behind `lib:call`.
 import { z } from 'zod';
 import { db, newId, type ChainRow, type ChainStep, type DraftRow, type HandoffRow, type PromptFileRow, type PromptRow } from '../db/db';
 import type { SiteId } from '../sites/sites';

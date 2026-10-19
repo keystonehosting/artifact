@@ -11,7 +11,7 @@ export const TIER1_HOST_PERMISSIONS = [
 ] as const;
 
 // Hosts that serve uploaded files and generated images for Tier 1 sites. The
-// background fetches real file bytes from them for exports (SPEC §6F).
+// background fetches real file bytes from them for exports.
 export const TIER1_ASSET_HOST_PERMISSIONS = [
   'https://*.oaiusercontent.com/*',
   'https://*.googleusercontent.com/*',

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Leak check for the public Artifact repo (SPEC §0.1, §11).
+// Leak check for the public Artifact repo. See CONTRIBUTING.md.
 //
 // Hashes every 64-character window (whitespace removed) of the closed
 // reference files kept in the private TEMP repo and fails if any window
@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, basename, extname } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const WINDOW = 64;
 const MIN_DISTINCT = 12;
@@ -47,6 +48,15 @@ function fail(msg) {
   console.error(`leak-check: ${msg}`);
   process.exit(1);
 }
+
+const ACE_IMPORT = 'e29e32e2a0c15aaa7762c10dfb4a5421a954ca16';
+let aceImport;
+try {
+  aceImport = execFileSync('git', ['rev-parse', '--verify', 'refs/tags/ace-import^{commit}'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+} catch {
+  fail(`setup failure: missing ace-import tag; fetch the approved tag targeting ${ACE_IMPORT}.`);
+}
+if (aceImport !== ACE_IMPORT) fail(`setup failure: ace-import must target ${ACE_IMPORT}; found ${aceImport}. Do not move an existing tag.`);
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -167,7 +177,7 @@ const TEXT_EXT = /\.(m?js|cjs|ts|css|html?|json|svg|txt|md|map)$/i;
 let openFiles = 0;
 const openTokens = new Set(); // identifiers ACE already uses are not reference-only
 try {
-  const tree = execFileSync('git', ['ls-tree', '-r', '-z', 'ace-import^{tree}'], { encoding: 'utf8', maxBuffer: 1 << 30 });
+  const tree = execFileSync('git', ['ls-tree', '-r', '-z', `${aceImport}^{tree}`], { encoding: 'utf8', maxBuffer: 1 << 30 });
   for (const entry of tree.split('\0')) {
     const m = /^\d+ blob ([0-9a-f]+)\t(.*)$/.exec(entry);
     if (!m) continue;
@@ -179,7 +189,7 @@ try {
     openFiles++;
   }
 } catch {
-  // No ace-import tag in this clone: nothing to subtract from ACE.
+  fail('setup failure: could not read the approved ACE import corpus.');
 }
 const nm = join(repoRoot, 'node_modules');
 if (existsSync(nm)) {
@@ -206,11 +216,11 @@ if (existsSync(nm)) {
   collect(nm, 0);
 }
 // Standard file-format boilerplate: a sample DOCX written by the open-source
-// `docx` package (when installed) contributes the OOXML markup every DOCX
+// `docx` package contributes the OOXML markup every DOCX
 // writer must emit (ECMA-376 namespaces, relationships, drawing elements).
 try {
-  const docx = await import(join(repoRoot, 'node_modules', 'docx', 'dist', 'index.mjs'));
-  const { unzipSync, strFromU8 } = await import(join(repoRoot, 'node_modules', 'fflate', 'esm', 'index.mjs'));
+  const docx = await import(pathToFileURL(join(repoRoot, 'node_modules', 'docx', 'dist', 'index.mjs')).href);
+  const { unzipSync, strFromU8 } = await import(pathToFileURL(join(repoRoot, 'node_modules', 'fflate', 'esm', 'index.mjs')).href);
   const png = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'));
   const d = new docx.Document({
     numbering: { config: [{ reference: 'n', levels: [{ level: 0, format: docx.LevelFormat.DECIMAL, text: '%1.' }] }] },
@@ -226,8 +236,8 @@ try {
   });
   const buf = await docx.Packer.toBuffer(d);
   for (const [, bytes] of Object.entries(unzipSync(new Uint8Array(buf)))) { subtract(strFromU8(bytes)); openFiles++; }
-} catch {
-  // docx not installed: nothing extra to subtract.
+} catch (error) {
+  fail(`setup failure: DOCX dependency subtraction failed: ${error.message}. Run pnpm install --frozen-lockfile.`);
 }
 
 const allowPath = join(repoRoot, 'scripts', 'leak-allow.json');
@@ -373,7 +383,7 @@ for (const item of items) {
 if (problems.length) {
   console.error(`leak-check: FAILED (${problems.length} problem(s))`);
   for (const p of problems) console.error(`  - ${p}`);
-  console.error('Remove the matching content before pushing. See AGENTS.md, "Leak check".');
+  console.error('Remove the matching content before pushing. See CONTRIBUTING.md, "Clean-room check".');
   process.exit(1);
 }
 console.log(`leak-check: ok (${scanned} file(s) scanned against ${closedFiles.length} closed reference file(s), ${refHashes.length} windows, ${openFiles} open file(s) subtracted, ${localeKeys.size} locale keys)`);

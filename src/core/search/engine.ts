@@ -1,4 +1,4 @@
-// Full-text search across every stored chat (SPEC §6C). One MiniSearch
+// Full-text search across every stored chat. One MiniSearch
 // document per message, persisted in IndexedDB. Filters run on stored
 // fields; folders and tags are resolved to chat ids by the caller.
 import MiniSearch, { type SearchResult } from 'minisearch';

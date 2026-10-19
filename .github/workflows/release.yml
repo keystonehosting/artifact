@@ -1,10 +1,11 @@
 name: Release
 
 # Builds Chrome, Edge and Firefox zips and publishes a GitHub Release.
-# Runs on a pushed v* tag, or on a push to the default branch whose
-# package.json version has no tag yet (the build session cannot push tags,
-# so the workflow creates the tag itself). Versions below 1.0.0 are pre-releases;
-# development versions (with a -suffix, e.g. 0.2.0-dev) are never released.
+# Runs for v* tag pushes, branch pushes and manual dispatch. Version tags must
+# match package.json. Untagged events publish only versions without a development
+# suffix, on the default branch or by manual dispatch. Publishing creates a
+# missing version tag; v0.* releases are pre-releases.
+# Other tag names, including ace-import, do not trigger this workflow.
 on:
   push:
     tags: ['v*']

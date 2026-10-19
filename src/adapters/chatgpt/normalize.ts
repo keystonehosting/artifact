@@ -1,5 +1,5 @@
 // ChatGPT backend-api conversation payload → Artifact Conversation.
-// Field meanings: docs/provider-notes.md (ChatGPT). Unknown content types are
+// Unknown content types are
 // kept as plain text when they carry text, and skipped otherwise.
 import type { Artifact, Attachment, Conversation, Message, Part } from '../../core/schema/archive';
 import { ChatGPTConversationSchema, type ChatGPTConversation, type ChatGPTMessage } from '../../core/schema/payloads/chatgpt';

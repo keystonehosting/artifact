@@ -1,4 +1,4 @@
-// Context meter math (SPEC §6A): usage, thresholds, exchanges left.
+// Context meter math: usage, thresholds, exchanges left.
 export interface Thresholds {
   amber: number;
   orange: number;

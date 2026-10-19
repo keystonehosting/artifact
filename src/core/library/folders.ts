@@ -1,4 +1,4 @@
-// Nested folders of any depth, holding chats from every site (SPEC §6B).
+// Nested folders of any depth, holding chats from every site.
 import { db, newId, type ChatRow, type FolderRow } from '../db/db';
 
 export interface FolderNode extends FolderRow {

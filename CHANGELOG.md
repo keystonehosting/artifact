@@ -1,5 +1,7 @@
 # Changelog
 
+Release entries describe implemented functionality. Automated checks use local fixtures; live-site compatibility remains unverified.
+
 ## [0.5.0] - Export, backup, lifecycle and Tier 2
 
 - **Bulk export** of all chats, one site, a folder with its subfolders, a project (with its instructions, knowledge and memory) or a selection, as one ZIP that mirrors your folders, with real files and artifacts for each chat and JSON for restore. It streams to a file you pick where the browser allows, paces and retries each chat, can pause or stop, keeps what was finished when stopped, and adds a report of anything missing.

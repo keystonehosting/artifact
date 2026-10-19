@@ -1,4 +1,4 @@
-// Bulk export (SPEC §6F): many chats, whole folders or projects, in one ZIP
+// Bulk export: many chats, whole folders or projects, in one ZIP
 // that mirrors the folder tree. Stored copies are used when they are up to
 // date; otherwise the chat is read from the site. Each chat is retried, the
 // job can pause and stop, and a stopped export keeps everything finished so

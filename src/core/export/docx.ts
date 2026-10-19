@@ -1,7 +1,7 @@
 // DOCX export: a real Office Open XML package written with fflate. Headings,
 // lists, tables, code, quotes, links and embedded PNG/JPEG/GIF images.
 // Math is kept as TeX source in a math style (Word's equation format,
-// OMML, has no lossless TeX mapping; see docs/decisions.md D11).
+// OMML, has no lossless TeX mapping).
 // XML is produced through a tiny element builder, so every tag and attribute
 // is escaped in one place.
 import { zipSync, strToU8 } from 'fflate';

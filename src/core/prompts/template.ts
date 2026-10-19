@@ -1,4 +1,4 @@
-// Prompt templates (SPEC §6D). One syntax, `{{…}}`, documented in
+// Prompt templates. One syntax, `{{…}}`, documented in
 // docs/prompts.md:
 //   {{topic}}                    text field (asked once, printed everywhere it appears)
 //   {{topic:default # help}}     with a default and help text

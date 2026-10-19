@@ -1,4 +1,4 @@
-// The adapter contract (SPEC §5). Every site implements this interface; the
+// The adapter contract. Every site implements this interface; the
 // core never contains site-specific code. Methods a site cannot support are
 // absent and the matching `capabilities` flag is false, so the UI hides them.
 import type { Attachment, Artifact, Conversation, DataSource, Message } from '../core/schema/archive';
@@ -145,7 +145,7 @@ export interface SiteAdapter {
 
   health(): SiteHealth;
   onHealthChange(cb: (h: SiteHealth) => void): () => void;
-  /** Self-test (SPEC §6M): run every check on the current page. */
+  /** Self-test: run every check on the current page. */
   selfTest(): Promise<SiteHealth>;
   dispose(): void;
 }

@@ -1,4 +1,4 @@
-// Copy-diagnostics report (SPEC §6M): versions, health, data sources and
+// Copy-diagnostics report: versions, health, data sources and
 // check results. Never message text, tokens, cookies or keys.
 import type { SiteHealth } from './health';
 

@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please don't paste chat contents, API keys, cookies or tokens. Artifact's **Copy diagnostics** report (popup → Run Self-test → Copy report) is safe to paste: it never contains message text or credentials.
+        Please don't paste chat contents, API keys, cookies or tokens. Artifact's **Copy diagnostics** report (popup → Run Self-test → Copy report) omits message text and credentials. Review it before sharing.
   - type: dropdown
     id: site
     attributes:

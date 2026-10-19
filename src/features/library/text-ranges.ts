@@ -80,7 +80,7 @@ export function contextOf(root: Element, range: Range, chars = 32): { prefix: st
   return { prefix: pre.toString().slice(-chars), suffix: post.toString().slice(0, chars) };
 }
 
-/** CSS Custom Highlight API wrapper; no DOM changes. Baseline since June 2025 per MDN; older browsers get no paint (docs/decisions.md D16). */
+/** CSS Custom Highlight API wrapper; no DOM changes. Baseline since June 2025 per MDN; older browsers save highlights without painting them. */
 export function setHighlight(name: string, ranges: Range[]): boolean {
   const reg = (globalThis as { CSS?: { highlights?: Map<string, unknown> } }).CSS?.highlights;
   const HighlightCtor = (globalThis as { Highlight?: new (...r: Range[]) => unknown }).Highlight;

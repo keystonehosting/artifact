@@ -1,4 +1,4 @@
-// Full-page preview of a chat (SPEC §6F): reading view, Print / Save as PDF
+// Full-page preview of a chat: reading view, Print / Save as PDF
 // (rendered locally by the browser's print engine), PNG at 1x or 2x, and
 // copy as Markdown. Images come from the source tab's content script.
 import { useEffect, useRef, useState } from 'preact/hooks';

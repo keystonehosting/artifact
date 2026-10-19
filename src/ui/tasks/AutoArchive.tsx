@@ -1,4 +1,4 @@
-// Auto-archive rules (SPEC §6G): rules are saved here, a daily check counts
+// Auto-archive rules: rules are saved here, a daily check counts
 // the chats each rule matches and notifies, and nothing is archived until the
 // user reviews the list and starts the job.
 import { useEffect, useState } from 'preact/hooks';

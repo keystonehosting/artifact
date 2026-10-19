@@ -17,7 +17,7 @@ src/
   adapters/        one folder per site, implementing the adapter contract
   features/        feature modules, loaded on demand by the content script
   ui/              shared UI tokens and components
-  entrypoints/     background, content script, popup (and later: side panel, options, offscreen)
+  entrypoints/     background, content script, popup, side panel, options and offscreen documents
   public/          _locales and icons, copied as-is
 schemas/           published JSON Schema for the archive format
 tests/unit/        Vitest
@@ -27,12 +27,12 @@ e2e/               Playwright against the built extension
 ## Contexts
 
 - **Content script** (`entrypoints/content.ts`): matches the Tier 1 hosts and works out which site the page is. It then loads only that site's adapter (code-split) and answers typed messages (`core/messaging/protocol.ts`). Feature modules load on demand.
-- **Background** (`entrypoints/background.ts`): context menus. Later milestones add indexing, queues, alarms and backups here.
-- **Extension pages**: the popup, then the side panel and options. They do exports, because they have a DOM and can save files.
+- **Background** (`entrypoints/background.ts`): context menus, indexing, queues, alarms and backups.
+- **Extension pages**: the popup, side panel and options. They do exports, because they have a DOM and can save files.
 
 ## The adapter contract
 
-`src/adapters/types.ts` is SPEC §5 as a TypeScript interface. `BaseAdapter` (`src/adapters/base.ts`) implements the generic parts: DOM fallback reading, composer fill and submit, navigation and streaming detection, anchors, health and Self-test. A site adapter supplies:
+`src/adapters/types.ts` defines the adapter interface. `BaseAdapter` (`src/adapters/base.ts`) implements the generic parts: DOM fallback reading, composer fill and submit, navigation and streaming detection, anchors, health and Self-test. A site adapter supplies:
 
 - URL → chat id parsing;
 - a `DomReaderConfig` (turn selector, role, content);

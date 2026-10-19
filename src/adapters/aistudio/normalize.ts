@@ -1,7 +1,7 @@
 // AI Studio ResolveDriveResource payload → Artifact Conversation. Positions
 // from the dossier (YourAIScroll reader) and Loominary's XHR reader (MIT):
 // title [0][4][0]; chunks [0][13][0][] with text [0], role [8], thought flag
-// [19]. Unconfirmed live; see docs/provider-notes.md (AI Studio).
+// [19]. Unconfirmed on the live site.
 import type { Attachment, Conversation, Message, Part } from '../../core/schema/archive';
 import { at } from '../../core/schema/payloads/batchexecute';
 import { linearMessages } from '../../core/model/tree';

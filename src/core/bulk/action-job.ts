@@ -1,4 +1,4 @@
-// Bulk actions that change the user's account (SPEC §0.5, §6G): delete,
+// Bulk actions that change the user's account: delete,
 // archive, unarchive. The caller shows a preview list and asks for typed
 // confirmation above 10 items; this runs them one at a time, paced, with
 // pause and cancel, and logs every item.

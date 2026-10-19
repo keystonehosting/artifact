@@ -1,4 +1,4 @@
-// Broadcast compare view (SPEC §6I): one column per site with its reply to
+// Broadcast compare view: one column per site with its reply to
 // the broadcast prompt, refreshed until every reply has finished. The text
 // waits in each tab's composer unless the user chose to send automatically.
 import { useEffect, useState } from 'preact/hooks';

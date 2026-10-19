@@ -1,4 +1,4 @@
-// Composer triggers (SPEC §6D, §6I): `//` inserts a saved prompt, `..` runs
+// Composer triggers: `//` inserts a saved prompt, `..` runs
 // a chain, `@@` pulls in another chat as context. Typing after the trigger
 // filters the list; arrows move, Enter/Tab picks, Escape closes. Pasted text
 // never opens the list. Nothing is sent unless a prompt is set to send.

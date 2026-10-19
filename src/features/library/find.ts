@@ -1,4 +1,4 @@
-// Find in this chat (SPEC §6C): Ctrl/Cmd+Shift+F, or the browser command.
+// Find in this chat: Ctrl/Cmd+Shift+F, or the browser command.
 // Searches the rendered messages, highlights every match, steps through them.
 import { h } from 'preact';
 import type { SiteAdapter } from '../../adapters/types';

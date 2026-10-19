@@ -20,7 +20,7 @@ export interface ExportOptions {
   includeToolCalls: boolean;
   /** Optional credit line at the end of the document. Off by default. */
   includeCredit: boolean;
-  /** Source link in every file (SPEC §6F). */
+  /** Source link in every file. */
   includeSourceLink: boolean;
   filenameTemplate: string;
 }

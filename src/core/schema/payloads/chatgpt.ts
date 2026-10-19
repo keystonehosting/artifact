@@ -1,5 +1,5 @@
 // ChatGPT payloads. Field names follow the backend-api responses as read by
-// Loominary (MIT) and listed in docs/provider-notes.md; not yet confirmed live
+// Loominary (MIT); not yet confirmed live
 // by this project. Schemas validate only what Artifact reads and pass the
 // rest through, so additive site changes don't break us but a renamed or
 // retyped field flips health to Degraded.

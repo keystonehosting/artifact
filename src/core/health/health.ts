@@ -1,4 +1,4 @@
-// Per-site health (SPEC §5, §6M). A site change must surface as Degraded with
+// Per-site health. A site change must surface as Degraded with
 // a reason, never as silently wrong numbers.
 import type { DataSource } from '../schema/archive';
 

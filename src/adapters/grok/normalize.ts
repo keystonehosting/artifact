@@ -1,5 +1,4 @@
 // grok.com response-node + load-responses payloads → Artifact Conversation.
-// Field meanings: docs/provider-notes.md (Grok).
 import type { Attachment, Conversation, Message, Part } from '../../core/schema/archive';
 import { GrokLoadResponsesSchema, GrokResponseNodesSchema } from '../../core/schema/payloads/grok';
 import { PayloadError } from '../chatgpt/normalize';

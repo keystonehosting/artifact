@@ -1,4 +1,4 @@
-// Draft autosave and session keep-alive (SPEC §6E). The composer text is
+// Draft autosave and session keep-alive. The composer text is
 // saved per chat as the user types and restored into an empty composer when
 // the chat opens again. Going offline, or the site refusing the session,
 // shows a notice; the draft is already safe, so a reload loses nothing.

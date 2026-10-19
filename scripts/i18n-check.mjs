@@ -3,8 +3,9 @@
 // keys in the locale that nothing uses. Exits 1 on missing keys.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../', import.meta.url));
 const en = JSON.parse(readFileSync(join(root, 'src/public/_locales/en/messages.json'), 'utf8'));
 const used = new Set();
 const prefixes = new Set();

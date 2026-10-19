@@ -1,4 +1,4 @@
-// Sandboxed renderer for artifacts (SPEC §8): runs in the extension's
+// Sandboxed renderer for artifacts: runs in the extension's
 // sandbox (an opaque origin with no extension APIs), so an artifact's own
 // scripts can run without reaching Artifact or the user's data. The parent
 // sends one artifact by postMessage; nothing is sent back except the height.

@@ -1,4 +1,4 @@
-// Timeline navigator (SPEC §6E): a slim rail at the right edge with one mark
+// Timeline navigator: a slim rail at the right edge with one mark
 // per message, placed by where the message sits in the thread. Click a mark
 // to jump; the marks in view are highlighted. Your messages are filled.
 import type { SiteAdapter } from '../../adapters/types';

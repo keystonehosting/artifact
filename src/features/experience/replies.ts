@@ -1,4 +1,4 @@
-// Reply helpers (SPEC §6E): auto-continue for truncated replies (off by
+// Reply helpers: auto-continue for truncated replies (off by
 // default), an alert when a long reply finishes in a background tab, copying
 // a formula's LaTeX by double-clicking it, and collapsible messages.
 import { browser } from 'wxt/browser';

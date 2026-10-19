@@ -1,4 +1,4 @@
-// Search tab (SPEC §6C): full-text search over every stored chat, grouped by
+// Search tab: full-text search over every stored chat, grouped by
 // site with highlighted matches, filters, a must-include / exclude panel,
 // a findings report, and deep scan of each site's full history.
 import { useEffect, useState } from 'preact/hooks';

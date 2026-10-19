@@ -1,4 +1,4 @@
-// Optional host permissions for Tier 2 sites (SPEC §4): requested when the
+// Optional host permissions for Tier 2 sites: requested when the
 // user turns a site on, then the core content script is registered for it.
 import { browser } from 'wxt/browser';
 import { SITES, TIER2_SITES, type SiteId } from './sites';

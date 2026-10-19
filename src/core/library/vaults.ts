@@ -1,4 +1,4 @@
-// Vaults (SPEC §6H): every artifact, image and code block across the chats
+// Vaults: every artifact, image and code block across the chats
 // stored in the library, with enough context to open the chat they came from.
 import { db } from '../db/db';
 import type { Artifact } from '../schema/archive';

@@ -1,4 +1,4 @@
-// Context limit lookup (SPEC §6A). Every number comes from limits.json with a
+// Context limit lookup. Every number comes from limits.json with a
 // cited source, or from the site itself, or from the user's own override.
 // Anything else is "unknown"; the meter never shows a guessed limit.
 import LIMITS from './limits.json';

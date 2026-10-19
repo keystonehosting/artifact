@@ -1,4 +1,4 @@
-// Privacy blur (SPEC §6B): one hotkey blurs chat titles and content for
+// Privacy blur: one hotkey blurs chat titles and content for
 // screen sharing. Only the site's messages and chat list are marked, so
 // Artifact's own UI (meter, find bar) stays sharp.
 import type { SiteAdapter } from '../../adapters/types';

@@ -1,4 +1,4 @@
-// Smart Tags (SPEC §6B): local keyword rules, built-in and custom. A rule
+// Smart Tags: local keyword rules, built-in and custom. A rule
 // tags a chat when its terms appear in the title and/or the text.
 import type { TagRuleRow } from '../db/db';
 

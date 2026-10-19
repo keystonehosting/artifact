@@ -1,4 +1,4 @@
-// Carrying a chat into a new one (SPEC §6I): the local handoff summary, the
+// Carrying a chat into a new one: the local handoff summary, the
 // prompt for "current chat" mode, the seed text placed in the destination
 // composer, and `@@` mention blocks. Everything here is local text work.
 import type { Conversation, Message } from '../schema/archive';

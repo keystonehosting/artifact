@@ -1,4 +1,4 @@
-// Prompt history (SPEC §6D): every prompt sent on this site is remembered,
+// Prompt history: every prompt sent on this site is remembered,
 // and Up / Down in an empty composer (or one showing a history entry) cycle
 // through them, newest first. Down past the newest restores the draft.
 import type { SiteAdapter } from '../../adapters/types';

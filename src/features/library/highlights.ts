@@ -1,4 +1,4 @@
-// Highlights (SPEC §6B): select text in a reply, pick a color, optionally a
+// Highlights: select text in a reply, pick a color, optionally a
 // note. Saved highlights are re-found on the page by their quote and context
 // and drawn with the CSS Custom Highlight API.
 import { h } from 'preact';

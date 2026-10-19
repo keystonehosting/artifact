@@ -1,4 +1,4 @@
-// Folders tab (SPEC §6B): the cross-site folder tree, chat lists for each
+// Folders tab: the cross-site folder tree, chat lists for each
 // folder and for All / Unfiled / Pinned / Archived, multi-select filing, and
 // one-click import of the site's own projects, GPTs and Gems as folders.
 import { useMemo, useState } from 'preact/hooks';

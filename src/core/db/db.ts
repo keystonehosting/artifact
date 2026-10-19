@@ -1,4 +1,4 @@
-// Artifact's local library (SPEC §4 data model, §6B–C). IndexedDB through
+// Artifact's local library. IndexedDB through
 // Dexie, in the extension's own origin: the background writes, extension
 // pages read. Nothing here ever leaves the browser except through an export
 // or backup the user starts.

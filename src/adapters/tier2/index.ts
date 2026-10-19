@@ -1,7 +1,6 @@
-// Tier 2 adapters (SPEC §2): page reading, composer insertion and health, no
-// site endpoints. Selectors come from the clean-room dossier
-// (docs/dossier/my-prompt/README.md), unconfirmed live, and are listed in
-// docs/provider-notes.md. Sites without known message selectors read nothing
+// Tier 2 adapters: page reading, composer insertion and health, no
+// site endpoints. Selectors come from clean-room behavior research and
+// remain unconfirmed on live sites. Sites without known message selectors read nothing
 // and say so in their health, rather than guessing.
 import { BaseAdapter, DOM_CHECK, defaultContext, type BaseConfig, type SiteContext } from '../base';
 import type { DomReaderConfig } from '../dom-reader';

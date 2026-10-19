@@ -1,6 +1,6 @@
 // Gemini hNvQHb (read chat) payload → Artifact Conversation. Positions come
 // from the captured response in tests/fixtures/sites/gemini-api-response.json
-// and the dossier; see docs/provider-notes.md (Gemini). Turns arrive newest
+// and clean-room behavior research. Turns arrive newest
 // first. Each turn has one user prompt and one or more reply drafts
 // (regenerations), which become sibling branches.
 import { z } from 'zod';

@@ -1,4 +1,4 @@
-// Data tab (SPEC §6F, §6G): export or act on many chats at once, Deep
+// Data tab: export or act on many chats at once, Deep
 // Import and restore, backups and auto-archive rules. Long jobs run on the
 // Tasks page so they keep going when the panel closes.
 import { useMemo, useState } from 'preact/hooks';

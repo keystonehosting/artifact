@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities privately through GitHub: **Security → Report a vulnerability** on https://github.com/keystonehosting/artifact/security/advisories/new. Don't open a public issue.
+Please report vulnerabilities privately through [GitHub private vulnerability reporting](https://github.com/keystonehosting/artifact/security/advisories/new). Don't open a public issue.
 
 Include the browser and Artifact version, the site involved, and steps to reproduce. Never include real chat contents, cookies or API keys. You'll get an acknowledgement within 7 days.
 

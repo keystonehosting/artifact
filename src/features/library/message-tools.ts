@@ -1,4 +1,4 @@
-// Hover toolbar on each message: bookmark and colored label (SPEC §6B).
+// Hover toolbar on each message: bookmark and colored label.
 // Sits in the gutter left of the message, so it never covers the site's
 // own message actions.
 import { h } from 'preact';

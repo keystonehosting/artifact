@@ -1,5 +1,5 @@
-// Page selectors per Tier 1 site. Sources and confirmation status for each
-// are listed in docs/provider-notes.md; composer selectors derive from ACE
+// Page selectors per Tier 1 site; live compatibility remains unverified.
+// Composer selectors derive from ACE
 // content/transfer/platform-inputs.js (MPL-2.0).
 export const SELECTORS = {
   chatgpt: {

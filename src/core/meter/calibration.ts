@@ -1,4 +1,4 @@
-// Per-provider calibration of the o200k estimate (SPEC §6A). ChatGPT uses
+// Per-provider calibration of the o200k estimate. ChatGPT uses
 // o200k natively, so its factor is exactly 1. Other providers start at 1 and
 // learn a factor wherever a site reports its own count (AI Studio does).
 import type { SiteId } from '../sites/sites';

@@ -11,7 +11,7 @@ export class HttpError extends Error {
   }
 }
 
-// Defaults follow the pacing AI Toolbox uses on ChatGPT (dossier sync-and-indexing.md):
+// Conservative defaults for ChatGPT request pacing:
 // burst 6, 1.2 requests/s, one at a time with a gap, 60 s backoff on 429 without Retry-After.
 export function siteLimiter(): RateLimiter {
   return new RateLimiter({ capacity: 6, refillPerSec: 1.2, minGapMs: 250, defaultBackoffMs: 60_000, maxRetries: 2 });

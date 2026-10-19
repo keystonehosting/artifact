@@ -1,4 +1,4 @@
-// Deep Import and restore (SPEC §6F): the official ChatGPT, Claude and
+// Deep Import and restore: the official ChatGPT, Claude and
 // Gemini (Takeout) exports, Artifact archives, and library/settings files.
 // Shows what was found before anything is written.
 import { useState } from 'preact/hooks';

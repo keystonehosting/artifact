@@ -1,4 +1,4 @@
-// Runs a bulk delete, archive or unarchive with the guardrails of SPEC §0.5:
+// Runs a bulk delete, archive or unarchive with safety guardrails:
 // the full list first, typed confirmation above 10 items, paced execution
 // with pause and cancel, and a downloadable log.
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -13,7 +13,7 @@ import { t } from '../../core/i18n/t';
 import { Gate } from './gate';
 import { LogView, RunControls } from './common';
 
-/** Which sites can do what, as their adapters declare (SPEC §5 capabilities). */
+/** Which sites can do what, as their adapters declare. */
 const CAN: Record<BulkAction, SiteId[]> = {
   delete: ['chatgpt', 'claude', 'gemini', 'grok'],
   archive: ['chatgpt'],

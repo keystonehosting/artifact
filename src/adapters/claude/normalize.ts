@@ -1,5 +1,4 @@
 // claude.ai conversation payload (tree=True) → Artifact Conversation.
-// Field meanings: docs/provider-notes.md (Claude).
 import type { Artifact, Attachment, Conversation, Message, Part } from '../../core/schema/archive';
 import { ClaudeConversationSchema, type ClaudeMessage } from '../../core/schema/payloads/claude';
 import { PayloadError } from '../chatgpt/normalize';

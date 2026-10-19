@@ -1,5 +1,5 @@
 // grok.com payloads, as read by Loominary (MIT). Not yet confirmed live by
-// this project; see docs/provider-notes.md.
+// this project.
 import { z } from 'zod';
 
 export const GrokResponseNodesSchema = z.looseObject({

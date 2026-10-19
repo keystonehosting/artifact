@@ -1,4 +1,4 @@
-// "Send to Obsidian" through Obsidian's URI scheme (SPEC §6I, ACE parity).
+// "Send to Obsidian" through Obsidian's URI scheme.
 // Long notes are passed through the clipboard, because very long URIs are
 // truncated by some systems; Obsidian's `clipboard` parameter reads it.
 const MAX_URI = 30_000;

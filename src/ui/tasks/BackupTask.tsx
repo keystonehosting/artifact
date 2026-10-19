@@ -1,4 +1,4 @@
-// Backups (SPEC §6F): pick a folder once (Chrome, Edge), or use
+// Backups: pick a folder once (Chrome, Edge), or use
 // Downloads/Artifact Backup (every browser), then back up now. Scheduled
 // backups run from the background on the chosen interval.
 import { useEffect, useState } from 'preact/hooks';

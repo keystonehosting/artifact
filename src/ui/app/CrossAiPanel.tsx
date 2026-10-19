@@ -1,4 +1,4 @@
-// Cross-AI tab (SPEC §6I): carry the open chat forward to a new chat on any
+// Cross-AI tab: carry the open chat forward to a new chat on any
 // site, broadcast one prompt to several sites with a compare view, and the
 // last 20 handoffs. Destinations get the text pre-filled; sending
 // automatically is opt-in.

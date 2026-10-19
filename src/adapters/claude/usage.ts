@@ -1,6 +1,6 @@
 // Claude plan usage: the /usage endpoint (two observed shapes) and the
 // message_limit frame in the reply stream. Sources: Claude Counter (MIT) and
-// the dossier; unconfirmed live (docs/provider-notes.md).
+// clean-room behavior research; unconfirmed on the live site.
 import { z } from 'zod';
 import type { DataSource } from '../../core/schema/archive';
 import type { UsageReport, UsageWindow } from '../types';

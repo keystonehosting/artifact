@@ -1,4 +1,4 @@
-// Artifact archive schema v1 (SPEC §4). One normalized model for every site:
+// Artifact archive schema v1. One normalized model for every site:
 // Conversation -> branch tree of Messages -> Parts, plus Attachments and
 // Artifacts whose bytes travel as files next to the JSON. Published as
 // schemas/artifact-archive-v1.json; tests/unit/schema.test.ts keeps the two in sync.

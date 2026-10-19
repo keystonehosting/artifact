@@ -1,4 +1,4 @@
-// Per-message token badge shown while hovering a message (SPEC §6A).
+// Per-message token badge shown while hovering a message.
 import { h } from 'preact';
 import type { SiteAdapter } from '../../adapters/types';
 import type { MeterState } from './model';

@@ -1,4 +1,4 @@
-// Wide mode, speed mode and right-to-left text (SPEC §6E). None of them
+// Wide mode, speed mode and right-to-left text. None of them
 // depends on a site's class names: wide mode lifts the max-width of the
 // containers around the messages and composer, speed mode lets the browser
 // skip rendering messages that are off screen, and RTL sets the direction of

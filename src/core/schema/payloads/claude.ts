@@ -1,5 +1,5 @@
 // claude.ai payloads, as read by Loominary and Claude Counter (both MIT).
-// Not yet confirmed live by this project; see docs/provider-notes.md.
+// Not yet confirmed live by this project.
 import { z } from 'zod';
 
 export const ClaudeOrganizationsSchema = z.array(

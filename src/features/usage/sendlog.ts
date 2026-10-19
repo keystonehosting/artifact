@@ -32,7 +32,7 @@ export interface CapStatus {
   nextFreeAt: number | null;
 }
 
-/** Sends inside each user-defined window (SPEC §6A, ChatGPT local rate-limit widget). */
+/** Sends inside each user-defined window. */
 export function capStatus(log: SendEvent[], caps: Array<{ model: string; count: number; hours: number }>, now = Date.now()): CapStatus[] {
   return caps.map((c) => {
     const since = now - c.hours * 3600_000;

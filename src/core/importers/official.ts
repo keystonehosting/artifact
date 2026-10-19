@@ -1,7 +1,7 @@
-// Deep Import (SPEC §6F) of the official data exports, plus restore of
+// Deep Import of the official data exports, plus restore of
 // Artifact archives. Each file is validated before use; records that don't
-// fit are skipped with a reason, never guessed at. Format facts and their
-// status are in docs/provider-notes.md ("Official data exports").
+// fit are skipped with a reason, never guessed at. Format compatibility
+// still needs verification against real exports.
 import { unzipSync, strFromU8 } from 'fflate';
 import { z } from 'zod';
 import type { Conversation, Message } from '../schema/archive';

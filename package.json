@@ -67,6 +67,6 @@
     "openCorpus": [
       "docx"
     ],
-    "note": "Open-source packages that closed references bundle; subtracted as open material only (see AGENTS.md)."
+    "note": "Open-source packages that closed references bundle; subtracted as open material only (see CONTRIBUTING.md)."
   }
 }

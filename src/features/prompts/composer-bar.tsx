@@ -12,7 +12,7 @@ import type { Triggers } from './triggers';
 import type { Enhancer } from './enhancer';
 import { toast } from './toast';
 
-/** The profile block a new chat starts with (SPEC §6D universal profile). */
+/** The profile block a new chat starts with. */
 export function profileText(p: Settings['profile']): string {
   const parts: string[] = [];
   if (p.about.trim()) parts.push(`About me:\n${p.about.trim()}`);

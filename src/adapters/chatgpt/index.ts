@@ -188,7 +188,7 @@ export class ChatGPTAdapter extends BaseAdapter {
 
   private plan: Plan | null = null;
 
-  /** Plan from the accounts check endpoint (dossier endpoints.md); unconfirmed live. */
+  /** Plan from the accounts check endpoint; unconfirmed on the live site. */
   async getPlan(): Promise<Plan | null> {
     if (this.plan) return this.plan;
     try {

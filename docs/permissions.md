@@ -1,6 +1,6 @@
 # Permissions
 
-Why Artifact asks for each permission. Written so it can be pasted into store listing forms.
+Why Artifact asks for each permission.
 
 ## Required
 

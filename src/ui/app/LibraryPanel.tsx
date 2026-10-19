@@ -1,4 +1,4 @@
-// Library tab (SPEC §6B): bookmarks, highlights, message labels, chat notes,
+// Library tab: bookmarks, highlights, message labels, chat notes,
 // reminders and Smart Tags from every site in one place.
 import { useState } from 'preact/hooks';
 import { browser } from 'wxt/browser';

@@ -1,4 +1,4 @@
-// Prompts tab (SPEC §6D): the prompt library with variables and files,
+// Prompts tab: the prompt library with variables and files,
 // chains, the send queue, prompt history and the file library. "Use" and
 // "Run" act on the AI site in the active tab.
 import { useState } from 'preact/hooks';

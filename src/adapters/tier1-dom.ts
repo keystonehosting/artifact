@@ -1,6 +1,6 @@
 // DOM-fallback configurations for the Tier 1 sites. Selectors were observed in
-// the page captures under tests/fixtures (from ACE) and are listed with their
-// status in docs/provider-notes.md. They are the last resort after intercepted
+// the page captures under tests/fixtures (from ACE); live compatibility
+// remains unverified. They are the last resort after intercepted
 // and endpoint data.
 import type { DomReaderConfig } from './dom-reader';
 import { textOf } from './dom-reader';

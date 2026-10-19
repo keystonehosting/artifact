@@ -1,4 +1,4 @@
-// Vaults (SPEC §6H): every artifact, image and code block across stored
+// Vaults: every artifact, image and code block across stored
 // chats. Artifacts preview in the sandbox and download as real files; images
 // load through the site with the user's session; snippets copy in one click.
 import { useEffect, useMemo, useState } from 'preact/hooks';

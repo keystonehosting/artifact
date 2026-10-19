@@ -1,4 +1,4 @@
-// Page-world hook (data source 1 in SPEC §5). Runs in the page's own JS world
+// Page-world hook (intercepted page data). Runs in the page's own JS world
 // at document_start and copies the responses the page already loads for the
 // conversation on screen, so Artifact needs no extra requests. It forwards
 // copies to Artifact's isolated content script with window.postMessage. It

@@ -1,4 +1,4 @@
-// Deep scan (SPEC §6C): lists every chat on the site and stores the ones that
+// Deep scan: lists every chat on the site and stores the ones that
 // are new or changed since the last scan. Incremental, resumable, paced by the
 // site rate limiter, and paused while the user types.
 import { browser } from 'wxt/browser';

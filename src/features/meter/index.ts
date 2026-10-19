@@ -1,4 +1,4 @@
-// Context meter (SPEC §6A): a pill above the composer with a hover
+// Context meter: a pill above the composer with a hover
 // breakdown, per-message token badges, threshold warnings, usage bars, and
 // calibration where the site reports its own count.
 import { h } from 'preact';

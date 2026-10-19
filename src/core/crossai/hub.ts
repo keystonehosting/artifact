@@ -1,4 +1,4 @@
-// Background side of cross-AI features (SPEC §6D, §6I): opening a site with
+// Background side of cross-AI features: opening a site with
 // text waiting for its composer (handoff, broadcast, right-click prompts),
 // broadcast jobs for the compare view, the right-click prompt menu, and the
 // notification when a long reply finishes in a background tab.

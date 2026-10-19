@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ArtifactDB, db, setDb } from '../../src/core/db/db';
 import * as P from '../../src/core/prompts/service';
 import { Runner } from '../../src/features/prompts/runner';
@@ -102,7 +102,7 @@ describe('composer helpers', () => {
 });
 
 /** A page that "replies" a moment after each send. */
-function fakeAdapter() {
+function fakeAdapter(autoReply = true) {
   let draft = '';
   let streaming = false;
   const sent: string[] = [];
@@ -114,28 +114,43 @@ function fakeAdapter() {
       sent.push(draft);
       draft = '';
       streaming = true;
-      setTimeout(() => (streaming = false), 30);
+      if (autoReply) setTimeout(() => (streaming = false), 30);
       return true;
     },
   } as unknown as SiteAdapter;
-  return { a, sent };
+  return { a, sent, finishReply: () => (streaming = false) };
 }
 
 const fast = { startMs: 300, replyMs: 2000, gapMs: 5, pollMs: 5 };
 
 describe('chain runner', () => {
   it('sends each step after the previous reply and reports done', async () => {
-    const { a, sent } = fakeAdapter();
+    const { a, sent, finishReply } = fakeAdapter(false);
     const r = new Runner(a, fast);
     const phases: string[] = [];
-    r.subscribe((s) => s && phases.push(s.phase));
+    const unsubscribe = r.subscribe((s) => s && phases.push(s.phase));
     r.start('c', [
       { name: '', text: 'one', after: 'reply' },
       { name: '', text: 'two', after: 'reply' },
     ]);
-    await new Promise((res) => setTimeout(res, 400));
-    expect(sent).toEqual(['one', 'two']);
-    expect(phases.at(-1)).toBe('done');
+    try {
+      await vi.waitFor(() => expect(r.current?.phase).toBe('waiting'), { timeout: 2000, interval: 5 });
+      expect(sent).toEqual(['one']);
+      r.pause();
+      finishReply();
+      await vi.waitFor(() => expect(r.current).toMatchObject({ index: 1, phase: 'paused' }), { timeout: 2000, interval: 5 });
+      expect(sent).toEqual(['one']);
+      r.resume();
+      await vi.waitFor(() => expect(r.current).toMatchObject({ index: 1, phase: 'waiting' }), { timeout: 2000, interval: 5 });
+      expect(sent).toEqual(['one', 'two']);
+      finishReply();
+      await vi.waitFor(() => expect(r.current?.phase).toBe('done'), { timeout: 2000, interval: 5 });
+      expect(sent).toEqual(['one', 'two']);
+      expect(phases).toEqual(['sending', 'sending', 'waiting', 'paused', 'sending', 'paused', 'waiting', 'done']);
+    } finally {
+      unsubscribe();
+      r.dismiss();
+    }
   });
 
   it('waits for the user on confirm steps and can stop', async () => {
@@ -145,17 +160,22 @@ describe('chain runner', () => {
       { name: '', text: 'one', after: 'confirm' },
       { name: '', text: 'two', after: 'reply' },
     ]);
-    await new Promise((res) => setTimeout(res, 200));
-    expect(sent).toEqual(['one']);
-    expect(r.current?.phase).toBe('confirm');
-    r.resume();
-    await new Promise((res) => setTimeout(res, 200));
-    expect(sent).toEqual(['one', 'two']);
-    r.start('c2', [{ name: '', text: 'x', after: 'confirm' }, { name: '', text: 'y', after: 'reply' }]);
-    await new Promise((res) => setTimeout(res, 150));
-    r.stop();
-    await new Promise((res) => setTimeout(res, 150));
-    expect(sent).toEqual(['one', 'two', 'x']);
+    try {
+      await vi.waitFor(() => expect(r.current?.phase).toBe('confirm'), { timeout: 2000, interval: 5 });
+      expect(sent).toEqual(['one']);
+      r.resume();
+      await vi.waitFor(() => expect(r.current?.phase).toBe('done'), { timeout: 2000, interval: 5 });
+      expect(sent).toEqual(['one', 'two']);
+      r.start('c2', [{ name: '', text: 'x', after: 'confirm' }, { name: '', text: 'y', after: 'reply' }]);
+      await vi.waitFor(() => expect(r.current?.phase).toBe('confirm'), { timeout: 2000, interval: 5 });
+      r.stop();
+      expect(r.current?.phase).toBe('stopped');
+      r.resume();
+      await vi.waitFor(() => expect(r.current).toBeNull(), { timeout: 3000, interval: 10 });
+      expect(sent).toEqual(['one', 'two', 'x']);
+    } finally {
+      r.dismiss();
+    }
   });
 
   it('queues texts behind a running item and times out when nothing is sent', async () => {

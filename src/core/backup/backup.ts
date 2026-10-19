@@ -1,4 +1,4 @@
-// Library export/import and auto-backup (SPEC §6F). A backup writes each
+// Library export/import and auto-backup. A backup writes each
 // new or changed chat as Markdown (to read) and an Artifact archive (to
 // restore), plus library.json with folders, tags, notes, prompts and the
 // rest. Only what changed since the last run is written.

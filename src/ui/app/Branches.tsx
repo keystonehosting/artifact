@@ -1,4 +1,4 @@
-// Branch tree map and diff (SPEC §6E): every edit and regeneration of the
+// Branch tree map and diff: every edit and regeneration of the
 // open chat as a tree. Messages on the branch shown on the page jump there;
 // any two replies can be compared word by word.
 import { useState } from 'preact/hooks';

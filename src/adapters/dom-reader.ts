@@ -1,4 +1,4 @@
-// Generic DOM-fallback reader (data source 3 in SPEC §5). Reads the turns the
+// Generic DOM-fallback reader. Reads the turns the
 // page has rendered, in document order. Always labelled approximate: it only
 // sees the visible branch and whatever the site has rendered so far.
 import type { Conversation, Message, Part, Role } from '../core/schema/archive';

@@ -3,4 +3,3 @@
 node_modules
 pnpm-lock.yaml
 tests/fixtures
-docs/SPEC.md

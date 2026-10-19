@@ -1,4 +1,4 @@
-// Cross-site folders inside the site's own sidebar (SPEC §6B). Mounted at the
+// Cross-site folders inside the site's own sidebar. Mounted at the
 // top of the sidebar in a closed shadow host and re-mounted when the site
 // re-renders its sidebar. Links dragged from the site's chat list file the chat.
 import { browser } from 'wxt/browser';

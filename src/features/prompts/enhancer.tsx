@@ -1,4 +1,4 @@
-// Prompt enhancer, "current chat" mode (SPEC §6D): the chosen preset and the
+// Prompt enhancer, "current chat" mode: the chosen preset and the
 // draft go into the composer for the user to send in this chat. When the
 // reply finishes, a before/after view offers the rewritten prompt. Nothing
 // is sent by Artifact.
