@@ -40,8 +40,8 @@ export function isEditable(el: Element): boolean {
   return (el as HTMLElement).isContentEditable || el.getAttribute('contenteditable') === 'true';
 }
 
-export function findComposer(doc: Document, selectors: readonly string[]): HTMLElement | null {
-  for (const sel of [...selectors, ...GENERIC_COMPOSER_SELECTORS]) {
+export function findComposer(doc: Document, selectors: readonly string[], genericFallback = true): HTMLElement | null {
+  for (const sel of genericFallback ? [...selectors, ...GENERIC_COMPOSER_SELECTORS] : selectors) {
     let nodes: NodeListOf<Element>;
     try {
       nodes = doc.querySelectorAll(sel);
@@ -50,6 +50,7 @@ export function findComposer(doc: Document, selectors: readonly string[]): HTMLE
     }
     for (const el of Array.from(nodes)) {
       if (isMeasuringMirror(el)) continue;
+      if (!genericFallback && el.closest('[aria-hidden="true"], [hidden]')) continue;
       if (isEditable(el) && isVisible(el)) return el as HTMLElement;
     }
   }

@@ -60,11 +60,18 @@ export class MeterFeature {
     this.disposers.push(this.adapter.onHealthChange(() => this.render()));
     this.disposers.push(this.adapter.onConversationChange(() => this.schedule(300, true)));
     this.disposers.push(this.adapter.onStreamingDone(() => this.schedule(1500, true)));
-    const placer = window.setInterval(() => {
-      this.place();
-      this.trackStreaming();
-    }, 700);
-    this.disposers.push(() => window.clearInterval(placer));
+    const observer = new MutationObserver(() => this.place());
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['id', 'class', 'contenteditable', 'hidden', 'aria-hidden', 'style'],
+    });
+    const streamingTimer = window.setInterval(() => this.trackStreaming(), 700);
+    this.disposers.push(() => {
+      observer.disconnect();
+      window.clearInterval(streamingTimer);
+    });
     const onInput = (e: Event) => {
       const anchor = this.adapter.getComposerAnchor();
       if (anchor && e.target instanceof Node && anchor.contains(e.target)) this.scheduleDraft();
@@ -87,7 +94,10 @@ export class MeterFeature {
   private place(): void {
     if (!this.mount) return;
     const anchor = this.adapter.getComposerAnchor();
-    if (!anchor?.parentElement) return;
+    if (!anchor?.parentElement) {
+      this.mount.host.remove();
+      return;
+    }
     if (this.mount.host.nextElementSibling !== anchor) anchor.parentElement.insertBefore(this.mount.host, anchor);
   }
 

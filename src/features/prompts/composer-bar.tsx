@@ -154,21 +154,25 @@ export class ComposerBar {
     this.mount.update(<Bar {...this.props} />);
     const place = () => {
       const anchor = this.props.adapter.getComposerAnchor();
-      if (!anchor?.parentElement || !this.mount) return;
+      if (!this.mount) return;
+      if (!anchor?.parentElement) {
+        this.mount.host.remove();
+        return;
+      }
       const meter = anchor.previousElementSibling?.tagName === 'ARTIFACT-METER' ? anchor.previousElementSibling : null;
       const target = meter ?? anchor;
       if (this.mount.host.nextElementSibling !== target) anchor.parentElement.insertBefore(this.mount.host, target);
     };
-    let timer: number | undefined;
-    const obs = new MutationObserver(() => {
-      window.clearTimeout(timer);
-      timer = window.setTimeout(place, 200);
+    const obs = new MutationObserver(place);
+    obs.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['id', 'class', 'contenteditable', 'hidden', 'aria-hidden', 'style'],
     });
-    obs.observe(document.body, { childList: true, subtree: true });
     place();
     return () => {
       obs.disconnect();
-      window.clearTimeout(timer);
       offTheme();
       this.mount?.remove();
       this.mount = null;

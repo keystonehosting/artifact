@@ -84,7 +84,8 @@ export function chatgptToConversation(raw: unknown, siteChatId: string, url: str
       const text = str(m.content.text) || (m.content.parts ?? []).map(str).join('');
       let payload: { name?: unknown; type?: unknown; content?: unknown; updates?: unknown } = {};
       try {
-        payload = JSON.parse(text) as typeof payload;
+        const value: unknown = JSON.parse(text);
+        if (value && typeof value === 'object') payload = value as typeof payload;
       } catch {
         payload = {};
       }
@@ -105,18 +106,24 @@ export function chatgptToConversation(raw: unknown, siteChatId: string, url: str
           parts.push({ type: 'artifact_ref', artifactId: target.id });
         } else if (recipient === 'canmore.update_textdoc' && existing && Array.isArray(payload.updates)) {
           let content = existing.versions[existing.versions.length - 1]!.content;
-          for (const u of payload.updates as Array<{ pattern?: unknown; replacement?: unknown; multiple?: unknown }>) {
-            if (typeof u.pattern !== 'string' || typeof u.replacement !== 'string') continue;
-            try {
-              content = content.replace(new RegExp(u.pattern, u.multiple ? 'gs' : 's'), () => u.replacement as string);
-            } catch {
-              // An invalid pattern leaves this version unchanged.
+          try {
+            for (const u of payload.updates as Array<{ pattern?: unknown; replacement?: unknown; multiple?: unknown }>) {
+              if (typeof u?.pattern !== 'string' || typeof u.replacement !== 'string') throw new Error('Invalid canvas update');
+              const pattern = new RegExp(u.pattern, u.multiple ? 'gs' : 's');
+              if (!pattern.test(content)) throw new Error('Canvas update did not match');
+              pattern.lastIndex = 0;
+              content = content.replace(pattern, () => u.replacement as string);
             }
+            existing.versions.push({ content, createdAt: iso(m.create_time), messageId: nodeId });
+            artifactIds.push(target.id);
+            parts.push({ type: 'artifact_ref', artifactId: target.id });
+          } catch {
+            // Keep the last known content and report the unavailable update below.
           }
-          existing.versions.push({ content, createdAt: iso(m.create_time), messageId: nodeId });
-          artifactIds.push(target.id);
-          parts.push({ type: 'artifact_ref', artifactId: target.id });
         }
+      }
+      if (!parts.length && (recipient === 'canmore.create_textdoc' || recipient === 'canmore.update_textdoc')) {
+        parts.push({ type: 'artifact_ref', artifactId: `canvas:${nodeId}` });
       }
       hidden = hidden || parts.length === 0;
     } else if (ct === 'text') {
@@ -166,6 +173,29 @@ export function chatgptToConversation(raw: unknown, siteChatId: string, url: str
     } else {
       const text = str(m.content.text) || (m.content.parts ?? []).map(str).join('') || str((m.content as { result?: unknown }).result);
       if (text.trim()) parts.push({ type: 'text', text });
+    }
+
+    // The export can contain inline WritingBlock document snapshots independently of canmore tool calls.
+    if (role === 'assistant' && recipient === 'all') {
+      for (const part of [...parts]) {
+        if (part.type !== 'text') continue;
+        const blocks = part.text.matchAll(/<WritingBlock id="(\d+)" variant="document">((?:(?!<\/?WritingBlock\b)[\s\S])*)?(<\/WritingBlock>)?/g);
+        for (const block of blocks) {
+          const id = `writing-block:${nodeId}:${block[1]}:${artifactIds.length}`;
+          if (block[3] && block[2]?.trim()) {
+            artifacts.set(id, {
+              id,
+              messageId: nodeId,
+              kind: 'chatgpt-canvas',
+              title: `Canvas ${block[1]}`,
+              type: 'text/markdown',
+              versions: [{ content: block[2], createdAt: iso(m.create_time), messageId: nodeId }],
+            });
+          }
+          artifactIds.push(id);
+          parts.push({ type: 'artifact_ref', artifactId: id });
+        }
+      }
     }
 
     for (const a of m.metadata?.attachments ?? []) {

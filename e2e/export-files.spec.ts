@@ -1,5 +1,7 @@
+import { createHash } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
 import { unzipSync, strFromU8 } from 'fflate';
-import { test, expect, openSite, sendToTab, SITE_FIXTURES } from './fixtures';
+import { test, expect, openSite, sendToTab, API_FIXTURES } from './fixtures';
 
 type Conv = { source: { method: string }; attachments: Array<{ id: string; name: string }>; artifacts: Array<{ title: string }> };
 
@@ -13,14 +15,20 @@ test('reads the page’s own conversation request (intercept) with files and can
   expect(res.conversation.artifacts.map((a) => a.title)).toEqual(['Lorem doc']);
 });
 
-test('exports a ZIP containing the real uploaded file and the canvas', async ({ context, extPage, extensionId }) => {
-  const { tabId } = await openSite(context, extPage, 'chatgptLive');
+test('exports a ZIP containing the real uploaded file and the canvas', async ({ context, extPage, extensionId }, testInfo) => {
+  const errors: string[] = [];
+  context.on('weberror', (event) => errors.push(event.error().message));
+  context.on('console', (event) => { if (event.type() === 'error') errors.push(event.text()); });
+  const { page, tabId } = await openSite(context, extPage, 'chatgptLive');
   await expect
     .poll(async () => (await sendToTab<{ conversation: Conv | null }>(extPage, tabId, { type: 'content:read' })).conversation?.source.method)
     .toBe('intercept');
 
   const panel = await context.newPage();
   await panel.goto(`chrome-extension://${extensionId}/sidepanel.html?tab=${tabId}`);
+  await panel.getByRole('tab', { name: 'Dashboard' }).click();
+  await expect(panel.getByText('Lorem ipsum', { exact: true }).first()).toBeVisible();
+  await panel.screenshot({ path: testInfo.outputPath('dashboard.png') });
   // Capture the saved file instead of writing to disk.
   await panel.evaluate(() => {
     (window as unknown as { __saved: Array<{ url: string; filename: string }> }).__saved = [];
@@ -54,5 +62,20 @@ test('exports a ZIP containing the real uploaded file and the canvas', async ({ 
   expect(files[png!]!.slice(1, 4)).toEqual(new Uint8Array([0x50, 0x4e, 0x47]));
   expect(strFromU8(files[md]!)).toContain('![image](files/photo.png)');
   expect(names.some((n) => n.endsWith('MISSING_FILES.txt'))).toBe(false);
-  expect(SITE_FIXTURES.chatgptLive).toBeDefined();
+  const previous = names.find((n) => n.endsWith('artifacts/versions/Lorem doc.v1.md'))!;
+  expect(strFromU8(files[previous]!)).toBe('Hello world');
+  const sha256 = (bytes: string | Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+  for (const [name, url] of [
+    [pdf!, 'https://files.oaiusercontent.com/file-xyz'],
+    [png!, 'https://files.oaiusercontent.com/file-img'],
+  ] as const) {
+    expect(sha256(files[name]!)).toBe(sha256(API_FIXTURES.find((f) => f.match.test(url))!.body()));
+  }
+  await writeFile(testInfo.outputPath('export.zip'), Buffer.from(zipBytes));
+  await writeFile(testInfo.outputPath('zip-sha256.json'), JSON.stringify(
+    Object.fromEntries(names.map((name) => [name, sha256(files[name]!)])), null, 2,
+  ));
+  await page.screenshot({ path: testInfo.outputPath('fixture.png') });
+  await panel.screenshot({ path: testInfo.outputPath('export.png') });
+  await writeFile(testInfo.outputPath('console-errors.json'), JSON.stringify(errors, null, 2));
 });

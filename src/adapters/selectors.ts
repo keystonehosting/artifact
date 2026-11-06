@@ -6,7 +6,6 @@ export const SELECTORS = {
     composer: [
       'div#prompt-textarea.ProseMirror[contenteditable="true"]',
       '#prompt-textarea[contenteditable="true"]',
-      'div.ProseMirror[role="textbox"][contenteditable="true"]',
     ],
     send: ['button[data-testid="send-button"]', 'button#composer-submit-button'],
     streaming: 'button[data-testid="stop-button"]',

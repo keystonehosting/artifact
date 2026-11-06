@@ -139,7 +139,16 @@ export async function bundleEntries(i: BundleInput & { zip?: boolean }): Promise
   // Artifacts referenced by exported messages.
   if (i.options.includeArtifacts) {
     const arts = new Map<string, Artifact>();
-    for (const b of doc.branches) for (const m of b.messages) for (const a of m.artifacts) arts.set(a.id, a);
+    const missing = new Set<string>();
+    for (const b of doc.branches) {
+      for (const m of b.messages) {
+        for (const a of m.artifacts) arts.set(a.id, a);
+        for (const p of m.parts) {
+          if (p.type === 'artifact_ref' && !m.artifacts.some((a) => a.id === p.artifactId)) missing.add(p.artifactId);
+        }
+      }
+    }
+    for (const id of missing) failures.push({ name: id, reason: 'Artifact content or version unavailable' });
     for (const a of arts.values()) {
       for (const f of artifactFiles(a, taken)) {
         files[f.path] = strToU8(f.content);
@@ -156,7 +165,7 @@ export async function bundleEntries(i: BundleInput & { zip?: boolean }): Promise
     for (const k of p.knowledge) if (k.content !== undefined) files[uniqueName(`project/knowledge/${sanitizeFilenamePart(k.name, 'file')}`, taken)] = strToU8(k.content);
   }
 
-  const zip = i.zip ?? (!!i.forceZip || Object.keys(files).length > 0);
+  const zip = i.zip ?? (!!i.forceZip || Object.keys(files).length > 0 || failures.length > 0);
   const linkFiles = {
     attachmentPath: (id: string) => attPath.get(id) ?? null,
     artifactPath: (id: string) => artPath.get(id) ?? null,
@@ -198,7 +207,7 @@ export async function bundleEntries(i: BundleInput & { zip?: boolean }): Promise
 
 /** The text of MISSING_FILES.txt for files that couldn't be downloaded. */
 export function missingFilesText(failures: Array<{ name: string; reason: string }>): string {
-  return `These files could not be downloaded:\n\n${failures.map((f) => `- ${f.name}: ${f.reason}`).join('\n')}\n`;
+  return `These files could not be included:\n\n${failures.map((f) => `- ${f.name}: ${f.reason}`).join('\n')}\n`;
 }
 
 export async function buildBundle(i: BundleInput): Promise<BundleOutput> {

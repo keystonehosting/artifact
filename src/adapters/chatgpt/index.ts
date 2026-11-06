@@ -10,6 +10,7 @@ import { fetchBytes } from '../../core/net/bytes';
 import { mimeFromName, withExtension } from '../../core/util/bytes';
 import type { Plan } from '../../core/limits/limits';
 import { chatgptChatId } from '../../core/sites/chat-urls';
+import { findComposer } from '../../core/dom/composer';
 export { chatgptChatId };
 
 const CHECK_READ = 'chatgpt.conversation';
@@ -18,6 +19,7 @@ const PAGE = 100;
 
 export class ChatGPTAdapter extends BaseAdapter {
   private auth: { token: string; account: string | null } | null = null;
+  private readonly pendingReads = new Map<string, Promise<Read<Conversation> | null>>();
 
   constructor(ctx: SiteContext = defaultContext()) {
     super(
@@ -75,7 +77,20 @@ export class ChatGPTAdapter extends BaseAdapter {
     return `${this.url().origin}/c/${id}`;
   }
 
-  protected override async readStructured(chatId: string): Promise<Read<Conversation> | null> {
+  protected override composerEl(): HTMLElement | null {
+    // The canvas can also be an editable ProseMirror textbox.
+    return findComposer(this.doc, SELECTORS.chatgpt.composer, false);
+  }
+
+  protected override readStructured(chatId: string): Promise<Read<Conversation> | null> {
+    const pending = this.pendingReads.get(chatId);
+    if (pending) return pending;
+    const read = this.readStructuredOnce(chatId).finally(() => this.pendingReads.delete(chatId));
+    this.pendingReads.set(chatId, read);
+    return read;
+  }
+
+  private async readStructuredOnce(chatId: string): Promise<Read<Conversation> | null> {
     const captured = await this.captured('chatgpt.conversation', chatId);
     if (captured) {
       try {

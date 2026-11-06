@@ -9,6 +9,7 @@ import { buildBundle, artifactExtension } from '../../src/core/export/bundle';
 import { obsidianUri } from '../../src/core/export/obsidian';
 import { markdownToHtml } from '../../src/core/export/render';
 import DOMPurify from 'dompurify';
+import { chatgptToConversation } from '../../src/adapters/chatgpt/normalize';
 
 const PNG = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='), (c) => c.charCodeAt(0));
 const at = new Date('2026-02-01T00:00:00Z');
@@ -54,6 +55,38 @@ describe('DOCX export', () => {
 });
 
 describe('ZIP bundle with real files', () => {
+  it.each([
+    ['<WritingBlock id="12345" variant="document">First line\nSecond line</WritingBlock>', 'First line\nSecond line'],
+    ['<WritingBlock id="12345" variant="document"></WritingBlock>', null],
+    ['<WritingBlock id="12345" variant="document">Truncated', null],
+  ])('exports the observed WritingBlock syntax or reports missing content', async (text, content) => {
+    // The envelope is synthetic. The literal document markup was observed in a Markdown export.
+    const conv = chatgptToConversation({
+      title: 'Example',
+      current_node: 'a1',
+      mapping: {
+        a1: { id: 'a1', children: [], message: { id: 'a1', author: { role: 'assistant' }, content: { content_type: 'text', parts: [text] } } },
+      },
+    }, 'cid', 'https://chatgpt.com/c/cid');
+    const out = await buildBundle({
+      conv,
+      format: 'md',
+      options: { ...buildDocument(conv).options, filenameTemplate: '{title}' },
+      version: '1',
+      download: async () => { throw new Error('Unexpected file download'); },
+    });
+    const zip = unzipSync(out.bytes);
+    if (content === null) {
+      expect(Object.keys(zip).sort()).toEqual(['Example/Example.md', 'Example/MISSING_FILES.txt']);
+      expect(strFromU8(zip['Example/MISSING_FILES.txt']!)).toContain('Artifact content or version unavailable');
+      expect(out.failures).toHaveLength(1);
+    } else {
+      expect(strFromU8(zip['Example/artifacts/Canvas 12345.md']!)).toBe(content);
+      expect(out.failures).toEqual([]);
+      expect(zip['Example/MISSING_FILES.txt']).toBeUndefined();
+    }
+  });
+
   it('writes the document, the files, the artifact with versions, and reports failures', async () => {
     const conv = sampleConversation();
     const out = await buildBundle({
